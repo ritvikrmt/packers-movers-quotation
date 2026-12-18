@@ -8,8 +8,7 @@ import crypto from 'node:crypto';
 import { validateSubmission } from '../lib/validation.js';
 import {
   findSubmissionByClientRequestId,
-  saveSubmission,
-  updateSubmissionStatus
+  saveSubmission
 } from '../lib/database.js';
 import { sendSubmissionEmails } from '../lib/email.js';
 
@@ -84,17 +83,22 @@ export default async function handler(req, res) {
       delivery: cleanData.delivery,
       inventory: cleanData.inventory,
       totalInventoryQuantity: cleanData.totalInventoryQuantity,
-      status: 'pending_notification'
+      status: 'submitted'
     };
 
-    // 1. Persist to database first
+    // 1. Persist to database in a single write
     await saveSubmission(record);
 
-    // 2. Deliver notification to company (and customer if email provided)
-    const emailResult = await sendSubmissionEmails(record);
-
-    // 3. Mark record as notified
-    await updateSubmissionStatus(submissionId, 'submitted');
+    // 2. Deliver notification to company (optional; never fail an already-saved submission)
+    let emailNotificationSent = false;
+    let customerEmailSent = false;
+    try {
+      const emailResult = await sendSubmissionEmails(record);
+      emailNotificationSent = !emailResult.skipped;
+      customerEmailSent = emailResult.customerEmailSent;
+    } catch (emailErr) {
+      console.error('Email notification error (submission was saved):', emailErr.message);
+    }
 
     return res.status(201).json({
       success: true,
@@ -102,7 +106,8 @@ export default async function handler(req, res) {
       submissionId,
       submittedAt,
       totalInventoryQuantity: record.totalInventoryQuantity,
-      customerEmailSent: emailResult.customerEmailSent,
+      emailNotificationSent,
+      customerEmailSent,
       message: 'Inventory submitted successfully.'
     });
   } catch (error) {
