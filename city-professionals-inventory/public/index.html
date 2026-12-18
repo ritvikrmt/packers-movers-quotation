@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Household Inventory Portal | City Professionals Packers &amp; Movers</title>
+  <meta name="description" content="Official digital household inventory and shifting quotation portal for City Professionals Packers &amp; Movers." />
+  <link rel="icon" type="image/svg+xml" href="/assets/logo.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Corporate Header -->
+    <header class="site-header no-print">
+      <div class="container header-inner">
+        <div class="brand-lockup">
+          <img src="/assets/logo.svg" alt="City Professionals Packers & Movers Logo" class="brand-logo" width="42" height="42" />
+          <div>
+            <span class="brand-kicker">Digital Inventory Portal</span>
+            <h1 class="brand-name">CITY PROFESSIONALS PACKERS &amp; MOVERS</h1>
+          </div>
+        </div>
+        <div class="header-meta">
+          <div class="live-counter-pill" aria-live="polite">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/>
+              <path d="m3.3 7 8.7 5 8.7-5"/>
+              <path d="M12 22V12"/>
+            </svg>
+            <span>Total Items: <strong id="headerTotalItems">0</strong></span>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Progress Indicator -->
+    <nav class="progress-bar-wrapper no-print" aria-label="Form progress">
+      <div class="container">
+        <div class="progress-mobile-status">
+          <span id="mobileStepLabel">Step 1 of 8: Customer Details</span>
+          <span id="mobileStepPercent">13%</span>
+        </div>
+        <div class="progress-track-mobile">
+          <div class="progress-track-fill" id="mobileProgressFill" style="width: 12.5%;"></div>
+        </div>
+        <ol class="stepper" id="stepperList">
+          <!-- Populated dynamically by app.js -->
+        </ol>
+      </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="container main-content">
+      <!-- STEP 1: Customer Details -->
+      <section class="step-panel active" id="step-1" data-step="1" aria-labelledby="step-1-heading">
+        <div class="card">
+          <div class="card-header">
+            <div class="card-icon">
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/>
+                <circle cx="12" cy="7" r="4"/>
+              </svg>
+            </div>
+            <div>
+              <h2 id="step-1-heading">Customer Details</h2>
+              <p class="card-subtitle">Enter your contact details so our relocation team can prepare your quotation.</p>
+            </div>
+          </div>
+
+          <div class="card-body">
+            <div class="form-grid form-grid-2">
+              <div class="form-group">
+                <label for="customerName">Customer Name <span class="required-mark">*</span></label>
+                <input
+                  type="text"
+                  id="customerName"
+                  name="customerName"
+                  autocomplete="name"
+                  placeholder="Enter your full name"
+                  required
+                />
+                <span class="field-error" id="error-customerName" role="alert"></span>
+              </div>
+
+              <div class="form-group">
+                <label for="customerMobile">Mobile Number <span class="required-mark">*</span></label>
+                <input
+                  type="tel"
+                  id="customerMobile"
+                  name="customerMobile"
+                  autocomplete="tel"
+                  placeholder="e.g., 98765 43210"
+                  required
+                />
+                <span class="field-error" id="error-customerMobile" role="alert"></span>
+              </div>
+
+              <div class="form-group form-group-full">
+                <label for="customerEmail">Email Address <span class="optional-tag">(Optional)</span></label>
+                <input
+                  type="email"
+                  id="customerEmail"
+                  name="customerEmail"
+                  autocomplete="email"
+                  placeholder="name@example.com (to receive a copy of your inventory)"
+                />
+                <span class="field-error" id="error-customerEmail" role="alert"></span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- STEP 2: Shifting Details -->
+      <section class="step-panel" id="step-2" data-step="2" aria-labelledby="step-2-heading">
+        <div class="section-intro">
+          <h2 id="step-2-heading">Shifting Details</h2>
+          <p>Provide pickup, delivery, and shifting schedule details. All fields in this section are optional.</p>
+        </div>
+
+        <div class="shifting-groups">
+          <!-- A. Pickup Location -->
+          <div class="card">
+            <div class="card-header">
+              <div class="card-icon">
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/>
+                  <circle cx="12" cy="10" r="3"/>
+                </svg>
+              </div>
+              <div>
+                <h3>A. Pickup Location</h3>
+                <p class="card-subtitle">Current address and building accessibility at pickup</p>
+              </div>
+            </div>
+            <div class="card-body">
+              <div class="form-grid form-grid-2">
+                <div class="form-group form-group-full">
+                  <label for="pickupAddress">Pickup Address</label>
+                  <textarea id="pickupAddress" rows="2" placeholder="Flat / House No., Building, Street, Area, City"></textarea>
+                </div>
+
+                <div class="form-group">
+                  <label for="pickupFloor">Pickup Floor Number</label>
+                  <input type="text" id="pickupFloor" placeholder="e.g., Ground, 1st, 4th" />
+                </div>
+
+                <div class="form-group">
+                  <label>Pickup Lift Available?</label>
+                  <div class="toggle-group" role="radiogroup" aria-label="Pickup Lift Available">
+                    <label class="toggle-option">
+                      <input type="radio" name="pickupLift" value="Yes" />
+                      <span>Yes</span>
+                    </label>
+                    <label class="toggle-option">
+                      <input type="radio" name="pickupLift" value="No" />
+                      <span>No</span>
+                    </label>
+                  </div>
+                </div>
+
+                <div class="form-group form-group-full">
+                  <label>Truck Parking Available at Pickup?</label>
+                  <div class="toggle-group" role="radiogroup" aria-label="Truck Parking Available at Pickup">
+                    <label class="toggle-option">
+                      <input type="radio" name="pickupParking" value="Yes" />
+                      <span>Yes</span>
+                    </label>
+                    <label class="toggle-option">
+                      <input type="radio" name="pickupParking" value="No" />
+                      <span>No</span>
+                    </label>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- B. Delivery Location -->
+          <div class="card">
+            <div class="card-header">
+              <div class="card-icon">
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2"/>
+                  <path d="M15 18H9"/>
+                  <path d="M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.624l-3.48-4.35A1 1 0 0 0 17.52 8H14"/>
+                  <circle cx="17" cy="18" r="2"/>
+                  <circle cx="7" cy="18" r="2"/>
+                </svg>
+              </div>
+              <div>
+                <h3>B. Delivery Location</h3>
+                <p class="card-subtitle">Destination address and building accessibility at delivery</p>
+              </div>
+            </div>
+            <div class="card-body">
+              <div class="form-grid form-grid-2">
+                <div class="form-group form-group-full">
+                  <label for="deliveryAddress">Delivery Address</label>
+                  <textarea id="deliveryAddress" rows="2" placeholder="Flat / House No., Building, Street, Area, City"></textarea>
+                </div>
+
+                <div class="form-group">
+                  <label for="deliveryFloor">Delivery Floor Number</label>
+                  <input type="text" id="deliveryFloor" placeholder="e.g., Ground, 2nd, 7th" />
+                </div>
+
+                <div class="form-group">
+                  <label>Delivery Lift Available?</label>
+                  <div class="toggle-group" role="radiogroup" aria-label="Delivery Lift Available">
+                    <label class="toggle-option">
+                      <input type="radio" name="deliveryLift" value="Yes" />
+                      <span>Yes</span>
+                    </label>
+                    <label class="toggle-option">
+                      <input type="radio" name="deliveryLift" value="No" />
+                      <span>No</span>
+                    </label>
+                  </div>
+                </div>
+
+                <div class="form-group form-group-full">
+                  <label>Truck Parking Available at Delivery?</label>
+                  <div class="toggle-group" role="radiogroup" aria-label="Truck Parking Available at Delivery">
+                    <label class="toggle-option">
+                      <input type="radio" name="deliveryParking" value="Yes" />
+                      <span>Yes</span>
+                    </label>
+                    <label class="toggle-option">
+                      <input type="radio" name="deliveryParking" value="No" />
+                      <span>No</span>
+                    </label>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- C. Shifting Information -->
+          <div class="card">
+            <div class="card-header">
+              <div class="card-icon">
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect width="18" height="18" x="3" y="4" rx="2" ry="2"/>
+                  <line x1="16" x2="16" y1="2" y2="6"/>
+                  <line x1="8" x2="8" y1="2" y2="6"/>
+                  <line x1="3" x2="21" y1="10" y2="10"/>
+                </svg>
+              </div>
+              <div>
+                <h3>C. Shifting Information</h3>
+                <p class="card-subtitle">Preferred moving date, shifting category, and property size</p>
+              </div>
+            </div>
+            <div class="card-body">
+              <div class="form-grid form-grid-3">
+                <div class="form-group">
+                  <label for="shiftingDate">Shifting Date</label>
+                  <input type="date" id="shiftingDate" />
+                  <div class="date-display-badge" id="shiftingDateFormatted">DD/MM/YYYY not selected</div>
+                  <span class="field-error" id="error-shiftingDate" role="alert"></span>
+                </div>
+
+                <div class="form-group">
+                  <label for="shiftingType">Shifting Type</label>
+                  <select id="shiftingType">
+                    <option value="">Select Shifting Type</option>
+                    <option value="Local / Within City">Local / Within City</option>
+                    <option value="Domestic / Intercity">Domestic / Intercity</option>
+                    <option value="Office / Corporate Relocation">Office / Corporate Relocation</option>
+                    <option value="Vehicle / Bike Shifting">Vehicle / Bike Shifting</option>
+                    <option value="Storage / Warehousing">Storage / Warehousing</option>
+                  </select>
+                </div>
+
+                <div class="form-group">
+                  <label for="propertyType">Property Type</label>
+                  <select id="propertyType">
+                    <option value="">Select Property Type</option>
+                    <option value="1 BHK">1 BHK</option>
+                    <option value="2 BHK">2 BHK</option>
+                    <option value="3 BHK">3 BHK</option>
+                    <option value="4+ BHK">4+ BHK</option>
+                    <option value="Villa / Independent House">Villa / Independent House</option>
+                    <option value="Studio / 1 RK">Studio / 1 RK</option>
+                    <option value="Office / Commercial">Office / Commercial</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- STEP 3: Hall Inventory -->
+      <section class="step-panel" id="step-3" data-step="3" aria-labelledby="step-3-heading">
+        <div class="section-intro">
+          <h2 id="step-3-heading">Hall / Living Room Inventory</h2>
+          <p>Enter quantities for items in your hall or living area. Leave unused items blank or at zero.</p>
+        </div>
+        <div id="inventory-container-hall" class="inventory-cards-stack"></div>
+      </section>
+
+      <!-- STEP 4: Bedroom Inventory -->
+      <section class="step-panel" id="step-4" data-step="4" aria-labelledby="step-4-heading">
+        <div class="section-intro section-intro-flex">
+          <div>
+            <h2 id="step-4-heading">Bedroom Inventory</h2>
+            <p>Enter quantities per bedroom. Add extra bedrooms if your property has more than two.</p>
+          </div>
+          <button type="button" class="btn btn-outline btn-sm" id="addBedroomBtn">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M5 12h14"/><path d="M12 5v14"/>
+            </svg>
+            Add Another Bedroom
+          </button>
+        </div>
+        <div id="inventory-container-bedrooms" class="inventory-cards-stack"></div>
+      </section>
+
+      <!-- STEP 5: Kitchen Inventory -->
+      <section class="step-panel" id="step-5" data-step="5" aria-labelledby="step-5-heading">
+        <div class="section-intro">
+          <h2 id="step-5-heading">Kitchen Inventory</h2>
+          <p>Enter quantities for appliances, cookware, and kitchen storage items.</p>
+        </div>
+        <div id="inventory-container-kitchen" class="inventory-cards-stack"></div>
+      </section>
+
+      <!-- STEP 6: Other Room-wise Inventory -->
+      <section class="step-panel" id="step-6" data-step="6" aria-labelledby="step-6-heading">
+        <div class="section-intro section-intro-flex">
+          <div>
+            <h2 id="step-6-heading">Other Room-wise Inventory</h2>
+            <p>Include bathroom items, miscellaneous household goods, or add additional rooms.</p>
+          </div>
+          <button type="button" class="btn btn-outline btn-sm" id="addOtherRoomBtn">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M5 12h14"/><path d="M12 5v14"/>
+            </svg>
+            Add Additional Room
+          </button>
+        </div>
+        <div id="inventory-container-other" class="inventory-cards-stack"></div>
+      </section>
+
+      <!-- STEP 7: Final Summary -->
+      <section class="step-panel" id="step-7" data-step="7" aria-labelledby="step-7-heading">
+        <div class="summary-toolbar no-print">
+          <div>
+            <h2 id="step-7-heading">Final Inventory Summary</h2>
+            <p>Review all details carefully before submitting to City Professionals Packers &amp; Movers.</p>
+          </div>
+          <div class="summary-actions-top">
+            <button type="button" class="btn btn-outline btn-sm" id="printSummaryBtn">
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="6 9 6 2 18 2 18 9"/>
+                <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/>
+                <rect width="12" height="8" x="6" y="14"/>
+              </svg>
+              Print Summary
+            </button>
+            <button type="button" class="btn btn-outline btn-sm" id="downloadPdfBtn">
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                <polyline points="7 10 12 15 17 10"/>
+                <line x1="12" x2="12" y1="15" y2="3"/>
+              </svg>
+              Download PDF
+            </button>
+          </div>
+        </div>
+
+        <!-- Print-only Header -->
+        <div class="print-only-header">
+          <h1>CITY PROFESSIONALS PACKERS &amp; MOVERS</h1>
+          <p>Household Shifting Inventory Report</p>
+        </div>
+
+        <div id="finalSummaryContainer" class="summary-report">
+          <!-- Dynamically rendered by app.js -->
+        </div>
+
+        <div id="submitErrorBanner" class="alert alert-error hidden no-print" role="alert"></div>
+      </section>
+
+      <!-- STEP 8: Submit Confirmation -->
+      <section class="step-panel" id="step-8" data-step="8" aria-labelledby="step-8-heading">
+        <div class="card confirmation-card">
+          <div class="confirmation-icon-wrap">
+            <svg class="icon-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/>
+              <polyline points="22 4 12 14.01 9 11.01"/>
+            </svg>
+          </div>
+          <h2 id="step-8-heading">Inventory Submitted Successfully</h2>
+          <p class="confirmation-lead">
+            Thank you. Your household shifting inventory has been securely recorded and sent to
+            <strong>City Professionals Packers &amp; Movers</strong>.
+          </p>
+
+          <div class="reference-box">
+            <span class="reference-label">Submission Reference ID</span>
+            <strong class="reference-id" id="confirmedSubmissionId">—</strong>
+            <span class="reference-time" id="confirmedTimestamp">—</span>
+          </div>
+
+          <div class="confirmation-details" id="confirmedMetaDetails"></div>
+
+          <div class="confirmation-actions no-print">
+            <button type="button" class="btn btn-outline" id="confirmDownloadPdfBtn">
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                <polyline points="7 10 12 15 17 10"/>
+                <line x1="12" x2="12" y1="15" y2="3"/>
+              </svg>
+              Download PDF Copy
+            </button>
+            <button type="button" class="btn btn-primary" id="startNewInventoryBtn">
+              Start New Inventory
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Step Navigation Footer -->
+      <div class="wizard-footer no-print" id="wizardFooter">
+        <button type="button" class="btn btn-secondary" id="prevStepBtn">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="m15 18-6-6 6-6"/>
+          </svg>
+          Back
+        </button>
+
+        <div class="wizard-footer-right">
+          <button type="button" class="btn btn-primary" id="nextStepBtn">
+            Next Step
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="m9 18 6-6-6-6"/>
+            </svg>
+          </button>
+
+          <button type="button" class="btn btn-success hidden" id="finalSubmitBtn">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M22 2 11 13"/>
+              <path d="m22 2-7 20-4-9-9-4Z"/>
+            </svg>
+            Submit Inventory
+          </button>
+        </div>
+      </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="site-footer no-print">
+      <div class="container footer-inner">
+        <span>&copy; <span id="currentYear"></span> City Professionals Packers &amp; Movers. All rights reserved.</span>
+        <span>Secure Digital Inventory &amp; Quotation Portal</span>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Confirmation Modal -->
+  <div class="modal-backdrop hidden no-print" id="confirmModal" role="dialog" aria-modal="true" aria-labelledby="confirmModalTitle">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 id="confirmModalTitle">Confirm Final Submission</h3>
+      </div>
+      <div class="modal-body">
+        <p>
+          You are about to submit your household shifting inventory to
+          <strong>City Professionals Packers &amp; Movers</strong>.
+        </p>
+        <div class="modal-summary-pill">
+          <span>Total Inventory Items:</span>
+          <strong id="modalTotalCount">0</strong>
+        </div>
+        <p class="modal-note">
+          Please confirm that your contact details and inventory quantities are accurate.
+        </p>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" id="cancelConfirmModalBtn">Review Again</button>
+        <button type="button" class="btn btn-success" id="confirmSubmitActionBtn">
+          <span class="btn-label">Confirm &amp; Submit</span>
+          <span class="spinner hidden" aria-hidden="true"></span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- jsPDF for client-side PDF export -->
+  <script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js"></script>
+  <script src="/app.js"></script>
+</body>
+</html>
